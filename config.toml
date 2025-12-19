@@ -1,0 +1,194 @@
+# The URL the site will be built for.
+base_url = "https://example.com"
+
+# The site theme to use.
+theme = "linkita"
+
+# The default language.
+# "en" is for English.
+default_language = "en"
+
+# The default author for pages.
+# See "extra.profiles".
+author = "BloodStainedCrow"
+
+# The site title.
+# Will be in all page titles.
+title = "Aschhoff.de"
+
+# The site description.
+# Used in feeds by default.
+description = ""
+
+# Automatically generate a feed.
+# Default value: false
+generate_feeds = true
+
+# The filenames to use for the feeds.
+# e.g. ["rss.xml"]
+feed_filenames = ["atom.xml"]
+
+# Build a search index from the pages and section content
+# for "default_language".
+# build_search_index = true
+
+# [[taxonomies]]
+# name = "categories"
+# feed = true
+# paginate_by = 4
+
+# [[taxonomies]]
+# name = "tags"
+# feed = true
+# paginate_by = 4
+
+# [[taxonomies]]
+# name = "authors"
+# feed = true
+# paginate_by = 4
+
+# [extra.taxonomy_sorting]
+# # "ascending_frequency", "descending_frequency" or "name"
+# # Default value: "descending_frequency"
+# categories = "name"
+# tags = "descending_frequency"
+# authors = "name"
+
+[extra]
+# Enable KaTeX math formula support globally.
+# Default value: false
+math = false
+
+# Enable Mermaid support globally.
+# Default value: false
+mermaid = false
+
+# Enable comments globally.
+# Default value: false
+comment = false
+
+# Title separator.
+title_separator = " | "
+
+# The top menu.
+# See "extra.menus".
+header_menu_name = "header_menu"
+
+# If you disable default favicons, you can use
+# the inject support to set your own favicons.
+# Default value: false
+disable_default_favicon = true
+
+# If you want to implement the JS code
+# yourself, set to true and use the inject support.
+# Default value: false
+disable_javascript = false
+
+# Default value: false
+use_cdn = false
+
+# Use relative urls.
+# It doesn't apply for content yet.
+# Default value: false
+relative_urls = false
+
+# If you want to view the site without a webserver
+# set this and "relative_urls" to true.
+# Default value: false
+urls_to_index_html = false
+
+# Prioritize summary over description.
+# Default value: false
+page_summary_on_paginator = false
+
+# Reverse the order of prev and next post links.
+# Default value: false
+invert_page_navigation = false
+
+# You can reorder the strings, remove them, replace them.
+# For example, you can replace "site_title" with "home_button".
+# Default value: ["site_title", "theme_button", "search_button", "translations_button"]
+# header_buttons = []
+
+# Valid "when" values:
+#  "date", "date_updated", "reading_time", "word_count", "authors", "tags", "".
+# The "prepend" and "append" are used when the value of "when" is defined for the page.
+# e.g. [{when="", prepend="Page Info: "},{when="date",prepend="Published on "},{when="authors",prepend="By "}]
+# page_info = [{ when="date" }, { when="date_updated", prepend="(", append=")" }, { when="reading_time" }]
+# page_info_on_paginator = [{ when="date" }, { when="reading_time" }]
+
+# Enable table of contents on all pages.
+# If not set, toc is enabled only on posts.
+# If set to false, toc is disabled on all pages.
+# Type: boolean or object
+# toc = true
+
+[extra.style]
+# The custom background color.
+bg_color = "#f4f4f5"
+# The custom background color in dark mode.
+bg_dark_color = "#18181b"
+
+# Enable header blur.
+header_blur = false
+
+# The custom header color, only available
+# when "header_blur" is false.
+header_color = "#e4e4e7"
+# The custom header color in dark mode, only available
+# when "header_blur" is false.
+header_dark_color = "#27272a"
+
+[extra.menus]
+header_menu = [
+  { url = "$BASE_URL/blog/", name = "Archive" },
+  { url = "$BASE_URL/projects/", name = "Projects" },
+  { url = "$BASE_URL/about/", name = "About" },
+]
+
+
+# Replace "your_username" with your username.
+[extra.profiles.BloodStainedCrow]
+
+# The URL of avatar.
+# e.g. "icons/github.svg"
+avatar_url = ""
+
+# A description of what is in the avatar.
+avatar_alt = ""
+
+# Invert avatar color in dark mode.
+# Default value: false
+avatar_invert = false
+
+# Profile name.
+# Default value: the username
+name = "BloodStainedCrow | Tim Aschhoff"
+
+# Profile bio.
+# Supports Markdown.
+bio = ""
+
+# Social icons.
+# "name" should be the file name of "static/icons/*.svg" or
+# the icon name of https://simpleicons.org/
+# "url" supports "$BASE_URL".
+# Other variables: "urls", "title", "titles".
+social = [
+    { name = "bluesky", url = "https://bsky.app/profile/bloodstainedcrow.bsky.social" },
+    { name = "github", url = "https://github.com/BloodStainedCrow" },
+    { name = "email", url = "mailto:tim@aschhoff.de" },
+    { name = "rss", url = "$BASE_URL/atom.xml" },
+]
+
+[extra.footer]
+# Replace with the correct year.
+# Default value: the current year
+since = 2025
+
+# Replace with the URL of the license you want.
+# No default value. Supports "$BASE_URL".
+# license_url = "https://creativecommons.org/licenses/by-sa/4.0/deed"
+
+# Replace "Your Name" with your name and "CC BY-SA 4.0" with the name of the license you want.
+# copyright = "&copy; $YEAR Tim Aschhoff &vert; [CC BY-SA 4.0]($LICENSE_URL)"

@@ -1,0 +1,85 @@
++++
+title = "Optimizing a Factorio Clone - Memory Bound Optimizations"
+date = 2025-12-16
++++
+
+I made a Factorio Clone, and optimized it to be able to simulate 40 times bigger factories, than Factorio can simulate. In this article I explore how I got there. <!-- more -->
+
+# Introduction
+
+[Factorio](https://factorio.com) is a game about building and designing factories. These factories are simulated by the game.
+<!-- Do I want the footnotes in the chapters or at the end -->
+
+
+Among Factorio players, there is a subset obsessed with `Megabasing`, a playstyle focused around building the largest factories possible, which Factorio can still process in real time.
+
+While I was building my megabase in [Dyson Sphere Program](https://store.steampowered.com/app/1366540/Dyson_Sphere_Program/) and Factorio respectively, I ran into performance issues.
+I simply could not expand my base any further, while still running at 60 UPS. While I definitively could have improved my factories, in my hubris I declared: "How hard can it be, to built something which runs faster".
+And thus, here we are, two years later. <!-- Double check this time and the 2.0 announcement claims later-->
+
+I have based the mechanics on Factorio v1.1 (with the simpler 2.0 fluid mechanics), since this were the mechanics either implemented or announced when I started this project.
+In the next chapter I will explain the basic mechanics of factorio, which are needed to understand the subsequent chapters. If you already know Factorio, you can [skip ahead](#settings-some-goals).
+
+# What is Factorio
+
+<!-- TODO Pictures/Gifs -->
+
+The basic unit of resources in Factorio is an `Item`. There are lots of different kind if items:
+- Iron/Copper Ore
+- Coal
+- Electronic Circuits
+- etc.
+
+Additionally, some resources exists in `Fluids` like Water, Crude Oil and Petroleum Gas.
+
+
+`Assembling Machines` take some items according to a `Recipe` and convert these ingredient items into other different output items.
+Here the term `Assembling Machine` is an umbrella term for all machines, which transform items like this. This includes furnaces[^furnace]smelting items, oil refineries processing oil and petroleum, 
+as well as the typical Assembling Machine crafting Gears from Iron Plates.  
+
+`Conveyor Belts` move solid items along its length. The move along, until they bump into the end of the belt, where they stop (and do not tumble off the end), or bump into another item, which is stuck.
+It is (rather obviously) not possible to put fluids onto conveyor belts.
+
+`Inserters` move solid items from either the output of an Assembling Machine or a Belt, into the input of another Assembling Machine or onto another Belt. They cannot interact with fluids.
+
+<!-- TODO -->
+
+Internally, Factorio runs on `Updates` or `Ticks`[^minecraft] Each tick is a fixed timestep update, corresponding to a 60th of a second. So if Factorio is running at 60 `UPS`(Updates per Second), the world is running in real time, 
+and the player does not experience lag. If the UPS drops below 60, the game starts running in slow motion, to still allow all calculations to take place. 
+
+[^furnace]: Furnaces in Factorio actually work a bit differently, they set their recipe automatically based on their contents. I decided that not recreating this detail was acceptable, since [Krastorio 2](https://mods.factorio.com/mod/Krastorio2) a popular Factorio mod also disables this.
+[^minecraft]: You might know this tick based system from Minecraft, which runs on ticks corresponding to a 20th of a second.
+
+# Settings some goals
+
+When I started this project, I had a couple of design requirements, that I wanted my clone to fullfill.
+
+- I do not intend to have the exact same behaviour of Factorio. While most things should work so similar that anyone not intimately knowlegable about Factorio mechanics should be able to see this as "That works the same as far as I can tell".
+- The simulation has to be fully deterministic. This allows Multiplayer using a technique called [Deterministic Lockstep](https://gafferongames.com/post/deterministic_lockstep/) and Replays which only rely on the inputs to the simulation. 
+- I am optimizing for what I call `Simulation Performance`. This is a metric I came up with. It means the running speed of a Factory in steady state, without any buildings being placed or removed. All performance claims, or comparisons are made using `Simulation Performance` as the metric. While I generally did try to keep performance of things like placing buildings as good as possible (mostly to keep my own sanity intact as you will see later), some operations on huge factories send to be slower than a "proper"/"commercial" game might find acceptable[^factorio-lag-spike]. I will outline what I mean later, and you can judge for yourself it that is unreasonable.
+- The clone should be moddable. While I do not strife for the (frankly ridiculous[^factorio-api]) amount of moddibility of Factorio itself, the clone should support mods adding new ores, items, recipes, machines and such changes. This importantly means not (overly) restricting the number of possible different items/recipes/machines etc, by e.g. storing an ID in a ```u8```.
+
+<!-- moddibility??? -->
+The less ambitous goal in terms of moddibility, is likely the main opportunity for optimizations. As such, you should not see this project as a "Factorio, do this and be fast", but rather a "If Factorio was redesigned and rewritten from scratch today, with restrictions on mods and no concern for backwards compatibility, this is the kind of performance a Factory Builder with similar mechanics could achieve". 
+
+[^factorio-api]: [Factorio Modding API Documentation](https://lua-api.factorio.com/latest/index-prototype.html)
+[^factorio-lag-spike]: Though Factorio itself also has a bunch of situations, where placing or removing buildings results in lag spikes.<!-- TODO Source-->
+
+# Approximating a Performance Target
+
+All good Performance-Aware-Programming[^PAP] starts with estimating the potential performance, based on the hardware capabilities available.
+
+I will assert here, that simulating a Factorio style factory is (incredibly) memory bound[^memory-bound-aktually]. The Factorio developers have mentioned this multiple times on their [development blog](https://factorio.com/blog/). Check it out, it is very interesting! I will prove this fact empirically later on, or I could *theoretically* calculate the [Operational intensity of the simulation](https://en.wikipedia.org/wiki/Roofline_model), but that is nerd shit :P.
+
+Thus, the amount of resources we have available (at least on my machine) is 40GB/s.
+<!-- Maybe put up a graphic -->
+With a goal of 60UPS, we have a budget of 667MB per Tick.
+<!-- Make a reasoning for the 600 bytes -->
+
+Using this simple model of what needs to be done every tick, let's assume 600 bytes of memory access per tick for each `Assembling Machine`.
+With this assumption we can support ~1_000_000 `Assembling Machines`. That is an *insane* amount. The biggest Factorio bases have around 100_000.
+
+[^PAP]: [Here](https://www.computerenhance.com/p/welcome-to-the-performance-aware) is a *very* good series on programming with performance in mind, made by Casey Muratori. It was my first introduction into what modern CPUs *actually* do, and the information within should IMO be mandatory for all CS students.
+[^memory-bound-aktually]: *Pushes up glasses*. AFAIK, Factorio is actually Memory-Latency-Bound, while the clone I am building is almost exclusively Memory-Thoughput-Bound. This means that the back of the napkin calculations are a bit off for Factorio, but from testing, Factorio is still able to saturate about half of my DRAM bandwith, so the estimates are only about off by a factor of 2x.
+
+# Basic  

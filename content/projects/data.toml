@@ -1,0 +1,9 @@
+[[project]]
+name = "Factory Game"
+desc = "A clone of the game Factorio designed for maximum performance."
+tags = ["rust", "optimization"]
+links = [
+    { name = "blog post", url = "/blog/factory-game" },
+    { name = "try online", url = "/projects/try/factory-game" },
+    { name = "source", url = "https://github.com/BloodStainedCrow/FactoryGame" },
+]
