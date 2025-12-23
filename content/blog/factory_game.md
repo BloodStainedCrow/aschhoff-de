@@ -3,11 +3,11 @@ title = "Optimizing a Factorio Clone - Memory Bound Optimizations"
 date = 2025-12-16
 +++
 
-I made a Factorio Clone, and optimized it to be able to simulate 40 times bigger factories, than Factorio can simulate. In this article I explore how I got there. <!-- more -->
+I made a Factorio Clone, and optimized it to be able to simulate 60 times bigger factories, than Factorio can simulate. In this article I explore how I got there. <!-- more -->
 
 # Introduction
 
-[Factorio](https://factorio.com) is a game about building and designing factories. These factories are simulated by the game.
+[Factorio](https://factorio.com) is a game about building and designing factories. These factories are simulated by the game in real time.
 <!-- Do I want the footnotes in the chapters or at the end -->
 
 
@@ -19,6 +19,8 @@ And thus, here we are, two years later. <!-- Double check this time and the 2.0 
 
 I have based the mechanics on Factorio v1.1 (with the simpler 2.0 fluid mechanics), since this were the mechanics either implemented or announced when I started this project.
 In the next chapter I will explain the basic mechanics of factorio, which are needed to understand the subsequent chapters. If you already know Factorio, you can [skip ahead](#settings-some-goals).
+
+
 If you only want to see how big of a factory we can simulate with this engine, you can skip to the [Results](#results) chapter.
 For instruction for trying out the clone yourself, go [here](#trying-it-out).
 
@@ -27,7 +29,7 @@ For instruction for trying out the clone yourself, go [here](#trying-it-out).
 
 <!-- TODO Pictures/Gifs -->
 
-The basic unit of resources in Factorio is an `Item`. There are lots of different kind if items:
+The basic unit of resources in Factorio is an `Item`. There are lots of different kind of items:
 - Iron/Copper Ore
 - Coal
 - Electronic Circuits
@@ -37,7 +39,7 @@ Additionally, some resources exists in `Fluids` like Water, Crude Oil and Petrol
 
 
 `Assembling Machines` take some items according to a `Recipe` and convert these ingredient items into other different output items.
-Here the term `Assembling Machine` is an umbrella term for all machines, which transform items like this. This includes furnaces[^furnace]smelting items, oil refineries processing oil and petroleum, 
+Here the term `Assembling Machine` is an umbrella term for all machines, which transform items like this. This includes furnaces[^furnace] smelting items, oil refineries processing oil and petroleum, 
 as well as the typical Assembling Machine crafting Gears from Iron Plates.  
 
 `Modules` are special items, which can be inserted into `Assembling Machines` to improve their crafting speed and productivity.
@@ -112,7 +114,7 @@ In order to stress my engine further, I filled a save file with more and more cl
 The engine was barely able to run the save file, containing 60 clones of the megabase, at 60 UPS, using the full ~16.6 mspt[^infinity-battery].
 
 # Fun Facts about the Gigabase
-The base produces 2_000_000 SPM continously (note, this is in Factorio 1.1 resources, not Space Age). It contains ~6_000_000 Assembling Machines and Furnaces.
+The base produces 2_000_000 SPM continously (note, this is in Factorio 1.1, not Space Age nor Quality). It contains ~6_000_000 Assembling Machines and Furnaces.
 
 In total, the factory uses ~20 TW continously. To produce this much power, 1_000_000_000 Solar Panels and Accumulators are needed.
 
@@ -126,7 +128,7 @@ The base stretches over an area ~30_000 tiles wide and ~80_000 tiles tall. This 
 # Trying it out
 There is an online version available. Due to limitations when running in the browser, the performance is *significantly* worse. It is barely able to run the 40k SPM megabase at 60 UPS. Importantly it is also does *NOT* allow for saving the game. This is a limitation of WebAssembly. You can find the online version [here](../../projects/try/factory-game).
 
-The best performance, and most tested version is running on native. Instructions for running it can be found on the [github page](https://github.com/BloodStainedCrow/FactoryGame).
+The best performance, and most tested version is running on native. Instructions can be found on the [github page](https://github.com/BloodStainedCrow/FactoryGame).
 
 [^furnace]: Furnaces in Factorio actually work a bit differently, they set their recipe automatically based on their contents. I decided that not recreating this detail was acceptable, since [Krastorio 2](https://mods.factorio.com/mod/Krastorio2) a popular Factorio mod also disables this.
 [^minecraft]: You might know this tick based system from Minecraft, which runs on ticks corresponding to a 20th of a second.
