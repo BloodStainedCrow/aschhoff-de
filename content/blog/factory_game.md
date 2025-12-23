@@ -19,6 +19,8 @@ And thus, here we are, two years later. <!-- Double check this time and the 2.0 
 
 I have based the mechanics on Factorio v1.1 (with the simpler 2.0 fluid mechanics), since this were the mechanics either implemented or announced when I started this project.
 In the next chapter I will explain the basic mechanics of factorio, which are needed to understand the subsequent chapters. If you already know Factorio, you can [skip ahead](#settings-some-goals).
+If you only want to see how big of a factory we can simulate with this engine, you can skip to the [Results](#results) chapter.
+
 
 # What is Factorio
 
@@ -51,9 +53,6 @@ It is (rather obviously) not possible to put fluids onto conveyor belts.
 Internally, Factorio runs on `Updates` or `Ticks`[^minecraft] Each tick is a fixed timestep update, corresponding to a 60th of a second. So if Factorio is running at 60 `UPS`(Updates per Second), the world is running in real time, 
 and the player does not experience lag. If the UPS drops below 60, the game starts running in slow motion, to still allow all calculations to take place. 
 
-[^furnace]: Furnaces in Factorio actually work a bit differently, they set their recipe automatically based on their contents. I decided that not recreating this detail was acceptable, since [Krastorio 2](https://mods.factorio.com/mod/Krastorio2) a popular Factorio mod also disables this.
-[^minecraft]: You might know this tick based system from Minecraft, which runs on ticks corresponding to a 20th of a second.
-
 # Settings some goals
 
 When I started this project, I had a couple of design requirements, that I wanted my clone to fullfill.
@@ -66,9 +65,6 @@ When I started this project, I had a couple of design requirements, that I wante
 <!-- moddibility??? -->
 The less ambitous goal in terms of moddibility, is likely the main opportunity for optimizations. As such, you should not see this project as a "Factorio, do this and be fast", but rather a "If Factorio was redesigned and rewritten from scratch today, with restrictions on mods and no concern for backwards compatibility, this is the kind of performance a Factory Builder with similar mechanics could achieve". 
 
-[^factorio-api]: [Factorio Modding API Documentation](https://lua-api.factorio.com/latest/index-prototype.html)
-[^factorio-lag-spike]: Though Factorio itself also has a bunch of situations, where placing or removing buildings results in lag spikes.<!-- TODO Source-->
-
 # Approximating a Performance Target
 
 All good Performance-Aware-Programming[^PAP] starts with estimating the potential performance, based on the hardware capabilities available.
@@ -80,7 +76,7 @@ Thus, the amount of resources we have available (at least on my machine) is 40GB
 With a goal of 60UPS, we have a budget of 667MB per Tick.
 <!-- Make a reasoning for the 600 bytes -->
 
-Using this simple model of what needs to be done every tick, let's assume 600 bytes of memory access per tick for each `Assembling Machine`.
+Using this very simplistic model of what needs to be done every tick, let's assume 600 bytes of memory access per tick for each `Assembling Machine`.
 With this assumption we can support ~1_000_000 `Assembling Machines`. That is an *insane* amount. The biggest Factorio bases have around 100_000.
 
 In order to achieve the full memory bandwidth of 40 GB/s, my PC needs to use at least 4 cores. <!-- TODO: SOURCE: -->
@@ -89,7 +85,42 @@ This effect, of requiring multiple cores to fully saturate memory bandwidth, is 
 
 This necessitates being able to update parts of the simulation in parallel. In particular, just updating the power system and belt system in two independent threads, would not be enough parallelism!
 
+# What is needed for the Simulation?
+Imagine an Assembling Machine. As long as the player (or a construction robot) never places anything, no inserters connecting to the machine, or beacons influencing the machine, 
+
+
+# Basic  
+
+
+
+<!-- TODO: Rest -->
+
+# Results
+Now that we have established, how the engine works, let's put some numbers on how fast it can run:
+
+
+For benchmarking I have recreated [this](https://factoriobox.1au.us/map/view/2824bc1566bd95b5825baf3bd2eb8fa32de8397526464f5a0327bcb82d64ebf8/#1/nauvis/16/0/0/0/447) 40k SPM Factorio 1.0 megabase by [smurphy1](https://www.reddit.com/user/smurphy1/) in my engine.
+
+In Factorio, this megabase reaches ~40 UPS, or uses around 25 mspt. In my engine, this megabase runs at a solid 60 UPS, using ~2mspt.
+
+
+In order to stress my engine further, I filled a save file with more and more clones of smurphy1's megabase.
+
+<!-- Graph -->
+
+The engine was barely able to run the save file, containing 60 clones of the megabase, at 60 UPS, using the full ~16.6 mspt[^infinity-battery].
+
+
+
+
+[^furnace]: Furnaces in Factorio actually work a bit differently, they set their recipe automatically based on their contents. I decided that not recreating this detail was acceptable, since [Krastorio 2](https://mods.factorio.com/mod/Krastorio2) a popular Factorio mod also disables this.
+[^minecraft]: You might know this tick based system from Minecraft, which runs on ticks corresponding to a 20th of a second.
+
+[^factorio-api]: [Factorio Modding API Documentation](https://lua-api.factorio.com/latest/index-prototype.html)
+[^factorio-lag-spike]: Though Factorio itself also has a bunch of situations, where placing or removing buildings results in lag spikes.<!-- TODO Source-->
+
 [^PAP]: [Here](https://www.computerenhance.com/p/welcome-to-the-performance-aware) is a *very* good series on programming with performance in mind, made by Casey Muratori. It was my first introduction into what modern CPUs *actually* do, and the information within should IMO be mandatory for all CS students.
 [^memory-bound-aktually]: *Pushes up glasses*. AFAIK, Factorio is actually Memory-Latency-Bound, while the clone I am building is almost exclusively Memory-Thoughput-Bound. This means that the back of the napkin calculations are a bit off for Factorio, but from testing, Factorio is still able to saturate about half of my DRAM bandwith, so the estimates are only about off by a factor of 2x.
 
-# Basic  
+
+[^infinity-battery]: The save file containing mutiple clones of the megabase uses Infinity Batteries for powering the factory. As previously discussed, solar panels and accumulators do not require processing power to be updated, but they do require RAM keeping track of them.
