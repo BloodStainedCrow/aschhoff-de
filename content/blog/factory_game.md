@@ -83,6 +83,12 @@ With a goal of 60UPS, we have a budget of 667MB per Tick.
 Using this simple model of what needs to be done every tick, let's assume 600 bytes of memory access per tick for each `Assembling Machine`.
 With this assumption we can support ~1_000_000 `Assembling Machines`. That is an *insane* amount. The biggest Factorio bases have around 100_000.
 
+In order to achieve the full memory bandwidth of 40 GB/s, my PC needs to use at least 4 cores. <!-- TODO: SOURCE: -->
+This effect, of requiring multiple cores to fully saturate memory bandwidth, is enhanced if some parts of the simulation do not fully use the available bandwidth. Additionally this effect is more pronounced in modern machines, with higher memory bandwidths. <!-- The M4 Max Mac has a memory bandwidth of 600 GB/s, which are only available when using > 24 cores TODO:-->
+
+
+This necessitates being able to update parts of the simulation in parallel. In particular, just updating the power system and belt system in two independent threads, would not be enough parallelism!
+
 [^PAP]: [Here](https://www.computerenhance.com/p/welcome-to-the-performance-aware) is a *very* good series on programming with performance in mind, made by Casey Muratori. It was my first introduction into what modern CPUs *actually* do, and the information within should IMO be mandatory for all CS students.
 [^memory-bound-aktually]: *Pushes up glasses*. AFAIK, Factorio is actually Memory-Latency-Bound, while the clone I am building is almost exclusively Memory-Thoughput-Bound. This means that the back of the napkin calculations are a bit off for Factorio, but from testing, Factorio is still able to saturate about half of my DRAM bandwith, so the estimates are only about off by a factor of 2x.
 
