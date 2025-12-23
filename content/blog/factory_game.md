@@ -20,6 +20,7 @@ And thus, here we are, two years later. <!-- Double check this time and the 2.0 
 I have based the mechanics on Factorio v1.1 (with the simpler 2.0 fluid mechanics), since this were the mechanics either implemented or announced when I started this project.
 In the next chapter I will explain the basic mechanics of factorio, which are needed to understand the subsequent chapters. If you already know Factorio, you can [skip ahead](#settings-some-goals).
 If you only want to see how big of a factory we can simulate with this engine, you can skip to the [Results](#results) chapter.
+For instruction for trying out the clone yourself, go [here](#trying-it-out).
 
 
 # What is Factorio
@@ -123,7 +124,9 @@ It combines ~45_000 blue belts of iron ore and ~35_000 blue belts of copper ore 
 The base stretches over an area ~30_000 tiles wide and ~80_000 tiles tall. This is equivalent to ~2_500 square kilometers.
 
 # Trying it out
+There is an online version available. Due to limitations when running in the browser, the performance is *significantly* worse. It is barely able to run the 40k SPM megabase at 60 UPS. Importantly it is also does *NOT* allow for saving the game. This is a limitation of WebAssembly. You can find the online version [here](../../projects/try/factory-game).
 
+The best performance, and most tested version is running on native. Instructions for running it can be found on the [github page](https://github.com/BloodStainedCrow/FactoryGame).
 
 [^furnace]: Furnaces in Factorio actually work a bit differently, they set their recipe automatically based on their contents. I decided that not recreating this detail was acceptable, since [Krastorio 2](https://mods.factorio.com/mod/Krastorio2) a popular Factorio mod also disables this.
 [^minecraft]: You might know this tick based system from Minecraft, which runs on ticks corresponding to a 20th of a second.
