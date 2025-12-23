@@ -99,7 +99,7 @@ Imagine an Assembling Machine. As long as the player (or a construction robot) n
 Now that we have established, how the engine works, let's put some numbers on how fast it can run:
 
 
-For benchmarking I have recreated [this](https://factoriobox.1au.us/map/view/2824bc1566bd95b5825baf3bd2eb8fa32de8397526464f5a0327bcb82d64ebf8/#1/nauvis/16/0/0/0/447) 40k SPM Factorio 1.0 megabase by [smurphy1](https://www.reddit.com/user/smurphy1/) in my engine.
+For benchmarking I have recreated [this](https://factoriobox.1au.us/map/view/2824bc1566bd95b5825baf3bd2eb8fa32de8397526464f5a0327bcb82d64ebf8/#1/nauvis/16/0/0/0/447) 40k SPM Factorio 1.1 megabase by [smurphy1](https://www.reddit.com/user/smurphy1/) in my engine.
 
 In Factorio, this megabase reaches ~40 UPS, or uses around 25 mspt. In my engine, this megabase runs at a solid 60 UPS, using ~2mspt.
 
@@ -110,7 +110,19 @@ In order to stress my engine further, I filled a save file with more and more cl
 
 The engine was barely able to run the save file, containing 60 clones of the megabase, at 60 UPS, using the full ~16.6 mspt[^infinity-battery].
 
+# Fun Facts about the Gigabase
+The base produces 2_000_000 SPM continously (note, this is in Factorio 1.1 resources, not Space Age). It contains ~6_000_000 Assembling Machines and Furnaces.
 
+In total, the factory uses ~20 TW continously. To produce this much power, 1_000_000_000 Solar Panels and Accumulators are needed.
+
+
+The base produces around 3_000_000 copper wire every second!
+It combines ~45_000 blue belts of iron ore and ~35_000 blue belts of copper ore into 740 blue belts of each science pack.
+
+
+The base stretches over an area ~30_000 tiles wide and ~80_000 tiles tall. This is equivalent to ~2_500 square kilometers.
+
+# Trying it out
 
 
 [^furnace]: Furnaces in Factorio actually work a bit differently, they set their recipe automatically based on their contents. I decided that not recreating this detail was acceptable, since [Krastorio 2](https://mods.factorio.com/mod/Krastorio2) a popular Factorio mod also disables this.
