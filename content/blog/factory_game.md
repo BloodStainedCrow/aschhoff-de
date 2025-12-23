@@ -37,6 +37,10 @@ Additionally, some resources exists in `Fluids` like Water, Crude Oil and Petrol
 Here the term `Assembling Machine` is an umbrella term for all machines, which transform items like this. This includes furnaces[^furnace]smelting items, oil refineries processing oil and petroleum, 
 as well as the typical Assembling Machine crafting Gears from Iron Plates.  
 
+`Modules` are special items, which can be inserted into `Assembling Machines` to improve their crafting speed and productivity.
+
+`Beacons` are buildings, which transmit the effect of `Modules` placed inside of them to nearby `Assembling Machines` as long as both are powered.
+
 `Conveyor Belts` move solid items along its length. The move along, until they bump into the end of the belt, where they stop (and do not tumble off the end), or bump into another item, which is stuck.
 It is (rather obviously) not possible to put fluids onto conveyor belts.
 
