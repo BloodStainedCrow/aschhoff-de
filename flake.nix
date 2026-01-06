@@ -24,9 +24,13 @@
             tamasfe.even-better-toml
           ];
         })
-      
-      
+
+        pkgs.bashInteractive
       ];
+
+      shellHook = ''
+        export SHELL="${pkgs.bashInteractive}/bin/bash"
+      '';
     };
   };
 }
