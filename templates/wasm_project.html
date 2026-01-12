@@ -7,13 +7,13 @@
 
 <head>
     <!-- change this to your project name -->
-    <title>Factory Game</title>
+    <title>FactoryGame</title>
 
     <!-- config for our rust wasm binary. go to https://trunkrs.dev/assets/#rust for more customization -->
     
-<script type="module">
-import init, * as bindings from '/factory-dfd9cb990aaa8932.js';
-const wasm = await init({ module_or_path: '/factory-dfd9cb990aaa8932_bg.wasm' });
+<script type="module" nonce="G/vvSERnmfTB71AdJVq0tA==">
+import init, * as bindings from '/factory-233352676ace16fa.js';
+const wasm = await init('/factory-233352676ace16fa_bg.wasm');
 
 
 window.wasmBindings = bindings;
@@ -26,16 +26,6 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     <base href="/" />
 
 
-    
-    
-    
-    
-    
-    
-
-
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="assets/icon_ios_touch_192.png">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="white">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#404040">
 
@@ -125,7 +115,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
             }
         }
     </style>
-<link rel="modulepreload" href="/factory-dfd9cb990aaa8932.js" crossorigin="anonymous" integrity="sha384-O4KCJRdk7vXfZf0rVaxYxZ0OyO8op0YFCgaxUdAgx7XIxtewUYHMM0wyNWwClDBR"><link rel="preload" href="/factory-dfd9cb990aaa8932_bg.wasm" crossorigin="anonymous" integrity="sha384-qUYbruFgRFBp0Ys1BVQV1IOqcSza40X2QT11xEflObG4H5IE0/+YhxN8q6LzSjQG" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/factory-233352676ace16fa.js" crossorigin=anonymous integrity="sha384-WU8i4s7EiGsezmudZn043k7szZKmQYXgddl2wAZbVRPrBhmYm0XqENu3bSji3U1E"><link rel="preload" href="/factory-233352676ace16fa_bg.wasm" crossorigin=anonymous integrity="sha384-yCLBWVcDSVVpZyQkKH3Xuk4R3/zu9knFbpH4PynCCbVEoHg1pmATNn2B0BxmGSxr" as="fetch" type="application/wasm"></head>
 
 <body>
     <!-- The WASM code will resize the canvas dynamically -->
