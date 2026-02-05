@@ -6,8 +6,10 @@
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
 
     # TODO: Maybe switch this to main at some point
-    factory-game.url = "github:BloodStainedCrow/FactoryGame/dev";
+    factory-game.url = "git+https://github.com/BloodStainedCrow/FactoryGame?ref=dev";
   };
+
+  inputs.self.submodules = true;
 
   outputs = {
     self, nixpkgs, ...
