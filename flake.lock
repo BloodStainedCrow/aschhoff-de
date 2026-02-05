@@ -23,7 +23,6 @@
       },
       "locked": {
         "lastModified": 1770274981,
-        "narHash": "sha256-qytd5Wtkxp2KlP+Zr4UC55YnxlN81KQWeA+hCysTVAI=",
         "owner": "BloodStainedCrow",
         "repo": "FactoryGame",
         "rev": "704c7954822265fe7a21050249a999431489a77d",
@@ -98,6 +97,7 @@
     "nixpkgs": {
       "locked": {
         "lastModified": 1762943920,
+        "narHash": "sha256-ITeH8GBpQTw9457ICZBddQEBjlXMmilML067q0e6vqY=",
         "owner": "nixos",
         "repo": "nixpkgs",
         "rev": "91c9a64ce2a84e648d0cf9671274bb9c2fb9ba60",
