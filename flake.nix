@@ -1,5 +1,5 @@
 {
-  description = "test";
+  description = "Flake for building the aschhoff.de website";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs";
