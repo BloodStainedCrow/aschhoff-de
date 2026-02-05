@@ -26,6 +26,11 @@ jobs:
         uses: nixbuild/nix-quick-install-action@v34
         with:
           nix_version: 2.31.2
+      - uses: cachix/cachix-action@v15
+        with:
+          name: bloodstainedcrow
+          # If you chose API tokens for write access OR if you have a private cache
+          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
       - name: Build site
         run: nix build .?submodules=1 --print-build-logs
       - name: Adjust permissions
