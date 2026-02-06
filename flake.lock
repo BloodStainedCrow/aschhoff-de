@@ -28,12 +28,12 @@
         "rev": "e3b48bce61045e210bedce4f25fa5486fd69864e",
         "revCount": 411,
         "type": "git",
-        "url": "https://github.com/BloodStainedCrow/FactoryGame"
+        "url": "https://github.com/BloodStainedCrow/FactoryGame.git"
       },
       "original": {
         "ref": "dev",
         "type": "git",
-        "url": "https://github.com/BloodStainedCrow/FactoryGame"
+        "url": "https://github.com/BloodStainedCrow/FactoryGame.git"
       }
     },
     "fenix": {
