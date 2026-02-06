@@ -22,12 +22,12 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1770402487,
+        "lastModified": 1770405863,
         "lfs": true,
-        "narHash": "sha256-RDmqj6A7s4icb04ttFc3YuBL3FZA1i6p2POluPVLkDc=",
+        "narHash": "sha256-02yJeV9jd39DWJx7Af2auQM7Ac4j6R8a2hJJ5Vbze7Y=",
         "ref": "dev",
-        "rev": "e5e685da43c6fbcc8ed2c48d688181bd68778dc3",
-        "revCount": 413,
+        "rev": "99bc7ac8745bcbea0b3e330d6639aef343f8ed54",
+        "revCount": 414,
         "type": "git",
         "url": "https://github.com/BloodStainedCrow/FactoryGame.git"
       },
