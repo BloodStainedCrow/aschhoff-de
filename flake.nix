@@ -6,6 +6,9 @@
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
 
     # TODO: Maybe switch this to main at some point
+    # NOTE (Tim Aschhoff): While having the github url not end with .git is fine locally, it fails with weird network errors in github actions.
+    # TODO: Make an issue about this, though I am unsure which project is responsible?
+    # NOTE (Tim Aschhoff): For some reason the narHash mismatches in github actions, so I have been deleting it from the lockfile for now.
     factory-game.url = "git+https://github.com/BloodStainedCrow/FactoryGame.git?ref=dev";
   };
 
