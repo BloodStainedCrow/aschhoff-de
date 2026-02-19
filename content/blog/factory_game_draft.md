@@ -106,7 +106,7 @@ For benchmarking I have recreated [this](https://factoriobox.1au.us/map/view/282
 
 In Factorio, this megabase reaches ~40 UPS, or uses around 25 mspt. In my engine, this megabase runs at a solid 60 UPS, using ~2mspt[^specs].
 
-![A very zoomed out picture of the megabase with its solar panels. On the side is a litte window showing 60UPS and 2.6 mspt. ](mega.png)
+![A very zoomed out picture of the megabase with its solar panels. On the side is a litte window showing 60UPS and 2.6 mspt. ](/assets/factory-game/mega.png)
 
 
 In order to stress my engine further, I filled a save file with more and more clones of smurphy1's megabase.
@@ -114,7 +114,7 @@ In order to stress my engine further, I filled a save file with more and more cl
 <!-- Graph -->
 
 The engine was nicely able to run the save file, containing 60 clones of the megabase, at 60 UPS, using most of the available ~16.6 mspt[^infinity-battery].
-![An even further zoomed out picture of 60 megabases in a grid. The UPS window shows 60 UPS and 15.2 mspt. Half of the screen is taken up by a graph, showing the item usage per minute, reading 1.9 million of each science pack used per minute](giga.png)
+![An even further zoomed out picture of 60 megabases in a grid. The UPS window shows 60 UPS and 15.2 mspt. Half of the screen is taken up by a graph, showing the item usage per minute, reading 1.9 million of each science pack used per minute](/assets/factory-game/giga.png)
 
 # Fun Facts about the Gigabase
 The base produces ~2_400_000 SPM continously (note, this is in Factorio 1.1 scale, not Space Age nor Quality). It contains ~6_000_000 Assembling Machines and Furnaces.
