@@ -1,6 +1,6 @@
 +++
 title = "Optimizing a Factorio Clone - Memory Bound Optimizations"
-date = 2025-12-16
+date = 2026-01-25
 +++
 
 I made a Factorio Clone, and optimized it to be able to simulate 60 times bigger factories, than Factorio can simulate. Note, that this article is as yet unfinished. In this article I *will* explore how I got there, soon-ish.  <!-- more -->
